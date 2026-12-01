@@ -5,6 +5,7 @@ import Bienvenida from './Bienvenida.jsx'
 import Usuarios from './Usuarios.jsx'
 import Perfil from './Perfil.jsx'
 import Dashboard from './Dashboard.jsx'
+import CargaMasiva from './CargaMasiva.jsx'
 
 export default function AreaPrivada() {
   const { solicitarAutenticado, cerrarSesion } = useAutenticacion()
@@ -91,6 +92,7 @@ export default function AreaPrivada() {
               : pathname === '/usuarios' ? <Usuarios />
               : pathname === '/mi-perfil' ? <Perfil />
               : pathname === '/dashboard' ? <Dashboard />
+              : pathname === '/carga-masiva' ? <CargaMasiva />
               : (
                 <section className="tarjeta bienvenida">
                   <span className="etiqueta etiqueta-azul">PRÓXIMAMENTE</span>

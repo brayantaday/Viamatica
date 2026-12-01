@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\AutenticacionController;
+use App\Http\Controllers\Api\CargaMasivaController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\MenuController;
-use App\Http\Controllers\Api\PersonaController;
 use App\Http\Controllers\Api\PerfilController;
+use App\Http\Controllers\Api\PersonaController;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Middleware\RequiereRolAdministrador;
 use App\Http\Middleware\ValidarSesionActiva;
@@ -25,6 +26,7 @@ Route::middleware(['auth:sanctum', ValidarSesionActiva::class])->group(function 
     Route::get('/user', [AutenticacionController::class, 'usuarioActual']);
 
     Route::middleware(RequiereRolAdministrador::class)->group(function (): void {
+        Route::post('/carga-masiva', [CargaMasivaController::class, 'store']);
         Route::get('/dashboard', [DashboardController::class, 'index']);
         Route::apiResource('personas', PersonaController::class);
         Route::apiResource('usuarios', UsuarioController::class);

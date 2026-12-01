@@ -14,7 +14,7 @@ export async function solicitarApi(ruta, { token, ...opciones } = {}) {
       ...opciones,
       headers: {
         Accept: 'application/json',
-        ...(opciones.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(opciones.body && !(opciones.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...opciones.headers,
       },

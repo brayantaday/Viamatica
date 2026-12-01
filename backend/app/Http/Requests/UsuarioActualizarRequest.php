@@ -26,7 +26,7 @@ class UsuarioActualizarRequest extends FormRequest
                 'string',
                 'min:8',
                 'max:20',
-                'regex:/^[A-Za-z0-9]+$/',
+                'regex:/^(?=.*[A-Z])(?=.*[0-9])[A-Za-z0-9]+$/',
                 Rule::unique('usuarios', 'usuario')->ignore($usuarioId),
             ],
             'contrasena' => [
@@ -63,7 +63,7 @@ class UsuarioActualizarRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'usuario.regex' => 'El usuario solo puede contener letras y números.',
+            'usuario.regex' => 'El usuario debe ser alfanumérico e incluir al menos una mayúscula y un número.',
             'contrasena.regex' => 'La contraseña debe incluir al menos una mayúscula y un signo, sin espacios.',
             'persona.identificacion.regex' => 'La identificación debe tener 10 dígitos y no puede contener cuatro dígitos iguales consecutivos.',
             'persona.identificacion.unique' => 'La identificación ya está registrada.',

@@ -1,0 +1,11 @@
+.carga-masiva h1 { font-size: 32px; margin: 8px 0; }
+.carga-introduccion { color: #607387; margin: 0 0 24px; line-height: 1.5; }
+.carga-panel { padding: 24px; margin-bottom: 20px; }
+.carga-panel h2 { font-size: 19px; margin: 0 0 12px; }
+.carga-panel p, .carga-panel li { color: #496376; line-height: 1.5; }
+.carga-panel li { margin-bottom: 8px; }
+.carga-panel form { align-items: flex-start; gap: 12px; }
+.carga-panel input[type="file"] { height: auto; padding: 10px; }
+.carga-resumen { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.carga-resumen strong { color: #103751; font-size: 24px; }
+@media (max-width: 760px) { .carga-panel { padding: 18px; } }

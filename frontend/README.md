@@ -37,7 +37,26 @@ administradores, y muestra totales de cuentas (incluidos administradores),
 sesiones no revocadas y sin expirar, e intentos de inicio rechazados acumulados.
 Estos incluyen eventos `fallido` y `bloqueado`: este último también comprende
 intentos contra cuentas bloqueadas o inactivas. No incluye eventos de recuperación.
-La página Carga masiva está pendiente.
+En Carga masiva, un administrador descarga una plantilla CSV y puede subirla
+como CSV UTF-8 o XLSX. Las columnas deben ser `nombres,apellidos,identificacion,
+fecha_nacimiento,usuario,contrasena`; fecha opcional en formato AAAA-MM-DD.
+Conserva las identificaciones como texto para evitar perder ceros iniciales;
+el XLSX se rechaza si alguna identificación es numérica.
+El XLSX debe tener una hoja y no contener fórmulas. Límite: 2 MB, 1000 filas y
+20 MB de contenido XLSX descomprimido. En CSV, los números de fila del resultado
+cuentan registros, por lo que un registro con saltos de línea ocupa un solo
+número.
+
+Cada fila válida se crea en una transacción propia junto con su auditoría; las
+fallidas se informan por número de fila y no se guardan. Si identificación y
+usuario ya corresponden a la misma cuenta, se omite la fila sin actualizarla,
+incluso si los demás datos difieren; cualquier otro conflicto es un error. En
+caso de interrupción, algunas filas podrían haberse guardado: revisa y vuelve a
+subir el archivo para procesar las restantes. El servidor no guarda el archivo
+como documento permanente ni devuelve las contraseñas en los resultados. El
+archivo original contiene contraseñas y debe compartirse de forma segura y
+eliminarse cuando ya no se necesite. El lector XLSX requiere las extensiones PHP
+instaladas por las dependencias de Composer, en particular ZIP, XML y GD.
 
 Los tokens en almacenamiento web son accesibles desde JavaScript y, por tanto,
 vulnerables ante XSS. Para producción, evaluar una sesión con cookie `HttpOnly`,

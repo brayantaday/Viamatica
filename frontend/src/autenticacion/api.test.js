@@ -73,3 +73,15 @@ test('conserva los errores de los campos anidados', async () => {
     error.errores['persona.identificacion'][0] === 'Identificación duplicada.',
   )
 })
+
+test('envía archivos multipart sin fijar manualmente el límite de contenido', async () => {
+  const fetch = mock.method(globalThis, 'fetch', async () =>
+    new Response(JSON.stringify({ creados: 0 }), { status: 200 }),
+  )
+  const archivo = new FormData()
+  archivo.append('archivo', new Blob(['nombres'], { type: 'text/csv' }), 'plantilla.csv')
+  await solicitarApi('/carga-masiva', { method: 'POST', token: 'token-prueba', body: archivo })
+  const opciones = fetch.mock.calls[0].arguments[1]
+  assert.equal(opciones.body, archivo)
+  assert.equal(opciones.headers['Content-Type'], undefined)
+})
