@@ -26,8 +26,10 @@ opciones activas de los roles activos del usuario. En Laravel, ejecuta
 `php artisan db:seed --class=MenuSeeder` para registrar las opciones iniciales.
 El seeder no asigna roles a usuarios existentes ni elimina opciones existentes.
 El CRUD asigna el rol `Usuario` a las cuentas nuevas; las cuentas existentes sin
-rol deben recibirlo por separado. Las páginas
-Mi perfil, Dashboard, Usuarios y Carga masiva están pendientes de implementar.
+rol deben recibirlo por separado. Desde Usuarios, el administrador puede buscar,
+crear, editar, desbloquear y eliminar cuentas comunes. La creación permite
+registrar una persona o seleccionar una persona existente sin cuenta. Las
+páginas Mi perfil, Dashboard y Carga masiva están pendientes de implementar.
 
 Los tokens en almacenamiento web son accesibles desde JavaScript y, por tanto,
 vulnerables ante XSS. Para producción, evaluar una sesión con cookie `HttpOnly`,

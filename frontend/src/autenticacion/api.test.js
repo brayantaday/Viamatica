@@ -20,7 +20,8 @@ test('presenta errores de validación devueltos por Laravel', async () => {
   )
 
   await assert.rejects(solicitarApi('/auth/login'), (error) =>
-    error instanceof ErrorApi && error.estado === 422 && error.message === 'Credenciales inválidas.',
+    error instanceof ErrorApi && error.estado === 422 && error.message === 'Credenciales inválidas.'
+      && error.errores.identificador[0] === 'Credenciales inválidas.',
   )
 })
 
@@ -39,5 +40,36 @@ test('muestra errores de conexión sin confundirlos con sesiones vencidas', asyn
 
   await assert.rejects(solicitarApi('/auth/usuario'), (error) =>
     error instanceof ErrorApi && error.estado === undefined && error.message.includes('conectar'),
+  )
+})
+
+test('envía los datos de usuario en formato JSON', async () => {
+  const fetch = mock.method(globalThis, 'fetch', async () =>
+    new Response(JSON.stringify({ id: 8 }), { status: 201 }),
+  )
+  const cuerpo = { usuario: 'Usuario123', persona_id: 9, contrasena: 'Prueba1!' }
+
+  assert.deepEqual(await solicitarApi('/usuarios', {
+    method: 'POST', token: 'token-prueba', body: JSON.stringify(cuerpo),
+  }), { id: 8 })
+  const opciones = fetch.mock.calls[0].arguments[1]
+  assert.equal(opciones.method, 'POST')
+  assert.equal(opciones.headers['Content-Type'], 'application/json')
+  assert.deepEqual(JSON.parse(opciones.body), cuerpo)
+})
+
+test('acepta respuestas sin contenido al eliminar usuarios', async () => {
+  mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }))
+
+  assert.equal(await solicitarApi('/usuarios/8', { method: 'DELETE' }), null)
+})
+
+test('conserva los errores de los campos anidados', async () => {
+  mock.method(globalThis, 'fetch', async () =>
+    new Response(JSON.stringify({ errors: { 'persona.identificacion': ['Identificación duplicada.'] } }), { status: 422 }),
+  )
+
+  await assert.rejects(solicitarApi('/usuarios'), (error) =>
+    error.errores['persona.identificacion'][0] === 'Identificación duplicada.',
   )
 })

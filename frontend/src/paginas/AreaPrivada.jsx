@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useAutenticacion } from '../autenticacion/ContextoAutenticacion.js'
 import Bienvenida from './Bienvenida.jsx'
+import Usuarios from './Usuarios.jsx'
 
 export default function AreaPrivada() {
   const { solicitarAutenticado, cerrarSesion } = useAutenticacion()
@@ -85,6 +86,7 @@ export default function AreaPrivada() {
                 <p>No tienes esta opción asignada o no está disponible.</p>
               </section>
             ) : pathname === '/' ? <Bienvenida />
+              : pathname === '/usuarios' ? <Usuarios />
               : (
                 <section className="tarjeta bienvenida">
                   <span className="etiqueta etiqueta-azul">PRÓXIMAMENTE</span>

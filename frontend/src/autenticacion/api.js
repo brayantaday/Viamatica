@@ -1,7 +1,8 @@
 export class ErrorApi extends Error {
-  constructor(mensaje, estado) {
+  constructor(mensaje, estado, errores = {}) {
     super(mensaje)
     this.estado = estado
+    this.errores = errores
   }
 }
 
@@ -36,6 +37,7 @@ export async function solicitarApi(ruta, { token, ...opciones } = {}) {
     throw new ErrorApi(
       mensaje || datos?.mensaje || datos?.message || 'Ocurrió un error. Inténtalo nuevamente.',
       respuesta.status,
+      datos?.errors,
     )
   }
 
