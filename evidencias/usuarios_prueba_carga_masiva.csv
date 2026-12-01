@@ -1,0 +1,41 @@
+nombres,apellidos,identificacion,fecha_nacimiento,usuario,contrasena
+Ana,Prueba Uno,9078561201,1990-01-15,PruebaLote01,ClavePrueba1!
+Luis,Prueba Dos,9078561202,1988-03-22,PruebaLote02,ClavePrueba2!
+Maria,Prueba Tres,9078561203,1995-05-10,PruebaLote03,ClavePrueba3!
+Carlos,Prueba Cuatro,9078561204,1982-07-08,PruebaLote04,ClavePrueba4!
+Elena,Prueba Cinco,9078561205,1993-09-11,PruebaLote05,ClavePrueba5!
+Jorge,Prueba Seis,9078561206,1987-11-19,PruebaLote06,ClavePrueba6!
+Rosa,Prueba Siete,9078561207,1998-02-14,PruebaLote07,ClavePrueba7!
+Pablo,Prueba Ocho,9078561208,1979-04-25,PruebaLote08,ClavePrueba8!
+Laura,Prueba Nueve,9078561209,2000-06-30,PruebaLote09,ClavePrueba9!
+Diego,Prueba Diez,9078561210,1991-08-03,PruebaLote10,ClavePrueba10!
+Sofia,Prueba Once,9078561211,1985-10-12,PruebaLote11,ClavePrueba11!
+Andres,Prueba Doce,9078561212,1996-12-24,PruebaLote12,ClavePrueba12!
+Carla,Prueba Trece,9078561213,1989-01-07,PruebaLote13,ClavePrueba13!
+Mario,Prueba Catorce,9078561214,1994-03-16,PruebaLote14,ClavePrueba14!
+Lucia,Prueba Quince,9078561215,1981-05-21,PruebaLote15,ClavePrueba15!
+Felipe,Prueba Dieciseis,9078561216,1997-07-05,PruebaLote16,ClavePrueba16!
+Paula,Prueba Diecisiete,9078561217,1992-09-13,PruebaLote17,ClavePrueba17!
+Rafael,Prueba Dieciocho,9078561218,1984-11-28,PruebaLote18,ClavePrueba18!
+Julia,Prueba Diecinueve,9078561219,,PruebaLote19,ClavePrueba19!
+Tomas,Prueba Veinte,9078561220,1999-02-18,PruebaLote20,ClavePrueba20!
+,Error Uno,8276543101,1990-01-01,ErrorLote01,ClavePrueba1!
+Nombre,,8276543102,1990-01-01,ErrorLote02,ClavePrueba2!
+Nombre,Error Tres,,1990-01-01,ErrorLote03,ClavePrueba3!
+Nombre,Error Cuatro,827654310,1990-01-01,ErrorLote04,ClavePrueba4!
+Nombre,Error Cinco,82765431055,1990-01-01,ErrorLote05,ClavePrueba5!
+Nombre,Error Seis,82765431A6,1990-01-01,ErrorLote06,ClavePrueba6!
+Nombre,Error Siete,8277773107,1990-01-01,ErrorLote07,ClavePrueba7!
+Nombre,Error Ocho,8276543108,01-02-1990,ErrorLote08,ClavePrueba8!
+Nombre,Error Nueve,8276543109,2099-01-01,ErrorLote09,ClavePrueba9!
+Nombre,Error Diez,8276543110,2023-02-30,ErrorLote10,ClavePrueba10!
+Nombre,Error Once,8276543111,1990-01-01,,ClavePrueba11!
+Nombre,Error Doce,8276543112,1990-01-01,Err1,ClavePrueba12!
+Nombre,Error Trece,8276543113,1990-01-01,errorlote13,ClavePrueba13!
+Nombre,Error Catorce,8276543114,1990-01-01,ErrorLoteSinNumero,ClavePrueba14!
+Nombre,Error Quince,8276543115,1990-01-01,Error_Lote15,ClavePrueba15!
+Nombre,Error Dieciseis,8276543116,1990-01-01,ErrorLote16,
+Nombre,Error Diecisiete,8276543117,1990-01-01,ErrorLote17,Ab1!
+Nombre,Error Dieciocho,8276543118,1990-01-01,ErrorLote18,claveprueba18!
+Nombre,Error Diecinueve,8276543119,1990-01-01,ErrorLote19,ClavePrueba19
+Nombre,Error Veinte,8276543120,1990-01-01,ErrorLote20,Clave Prueba20!
