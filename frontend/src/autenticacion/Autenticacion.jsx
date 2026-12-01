@@ -122,7 +122,7 @@ export function ProveedorAutenticacion({ children }) {
   }
 
   return (
-    <ContextoAutenticacion.Provider value={{ estado, usuario, mensaje, iniciarSesion, cerrarSesion, reintentar, solicitarAutenticado }}>
+    <ContextoAutenticacion.Provider value={{ estado, usuario, mensaje, iniciarSesion, cerrarSesion, reintentar, solicitarAutenticado, actualizarUsuario: setUsuario }}>
       {children}
     </ContextoAutenticacion.Provider>
   )

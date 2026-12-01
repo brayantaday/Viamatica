@@ -28,8 +28,16 @@ El seeder no asigna roles a usuarios existentes ni elimina opciones existentes.
 El CRUD asigna el rol `Usuario` a las cuentas nuevas; las cuentas existentes sin
 rol deben recibirlo por separado. Desde Usuarios, el administrador puede buscar,
 crear, editar, desbloquear y eliminar cuentas comunes. La creación permite
-registrar una persona o seleccionar una persona existente sin cuenta. Las
-páginas Mi perfil, Dashboard y Carga masiva están pendientes de implementar.
+registrar una persona o seleccionar una persona existente sin cuenta. En Mi perfil
+cada usuario puede editar su nombre de usuario, nombres, apellidos y fecha de
+nacimiento; el correo y la identificación son de solo lectura. El backend usa
+`GET /api/perfil` y `PUT /api/perfil` para consultar y actualizar exclusivamente
+al usuario autenticado. El dashboard usa `GET /api/dashboard`, protegido para
+administradores, y muestra totales de cuentas (incluidos administradores),
+sesiones no revocadas y sin expirar, e intentos de inicio rechazados acumulados.
+Estos incluyen eventos `fallido` y `bloqueado`: este último también comprende
+intentos contra cuentas bloqueadas o inactivas. No incluye eventos de recuperación.
+La página Carga masiva está pendiente.
 
 Los tokens en almacenamiento web son accesibles desde JavaScript y, por tanto,
 vulnerables ante XSS. Para producción, evaluar una sesión con cookie `HttpOnly`,

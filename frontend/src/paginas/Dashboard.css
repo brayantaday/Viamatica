@@ -1,0 +1,14 @@
+.dashboard-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+.dashboard-cabecera h1 { margin: 8px 0; font-size: 32px; }
+.dashboard-cabecera p { margin: 0; color: #607387; line-height: 1.5; }
+.dashboard-rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.indicador { padding: 22px; min-width: 0; }
+.indicador h2 { margin: 0; color: #496376; font-size: 14px; font-weight: 650; }
+.indicador-valor { margin: 14px 0; color: #103751; font-size: 34px; font-weight: 750; line-height: 1; overflow-wrap: anywhere; }
+.indicador-descripcion, .dashboard-nota { margin: 0; color: #607387; font-size: 13px; line-height: 1.5; }
+.dashboard-nota { margin-top: 20px; }
+@media (max-width: 900px) { .dashboard-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .dashboard-cabecera { align-items: flex-start; flex-direction: column; }
+  .dashboard-rejilla { grid-template-columns: 1fr; }
+}

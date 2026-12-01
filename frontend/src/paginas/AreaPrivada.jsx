@@ -3,6 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { useAutenticacion } from '../autenticacion/ContextoAutenticacion.js'
 import Bienvenida from './Bienvenida.jsx'
 import Usuarios from './Usuarios.jsx'
+import Perfil from './Perfil.jsx'
+import Dashboard from './Dashboard.jsx'
 
 export default function AreaPrivada() {
   const { solicitarAutenticado, cerrarSesion } = useAutenticacion()
@@ -87,6 +89,8 @@ export default function AreaPrivada() {
               </section>
             ) : pathname === '/' ? <Bienvenida />
               : pathname === '/usuarios' ? <Usuarios />
+              : pathname === '/mi-perfil' ? <Perfil />
+              : pathname === '/dashboard' ? <Dashboard />
               : (
                 <section className="tarjeta bienvenida">
                   <span className="etiqueta etiqueta-azul">PRÓXIMAMENTE</span>
