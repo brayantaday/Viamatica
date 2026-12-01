@@ -240,3 +240,45 @@ npm run lint
 
 - Backend base: [backend/README.md](/Users/brayan/Developer/GitHub/Viamatica/backend/README.md)
 - Frontend: [frontend/README.md](/Users/brayan/Developer/GitHub/Viamatica/frontend/README.md)
+
+---
+
+## 12) Evidencias
+
+Las capturas de la carpeta [evidencias/](evidencias/) se muestran a continuación:
+
+### Bienvenida después de iniciar sesión
+
+![Bienvenida después de iniciar sesión](evidencias/Bienvenida.png)
+
+### Menú del administrador
+
+![Menú del administrador](evidencias/Menu%20administrador.png)
+
+### Menú del usuario
+
+![Menú del usuario](evidencias/Menu%20usuario.png)
+
+### Mi perfil
+
+![Mi perfil](evidencias/Mi%20perfil.png)
+
+### Gestión de usuarios
+
+![Gestión de usuarios](evidencias/Usuarios.png)
+
+### Dashboard
+
+![Dashboard](evidencias/Dashboard.png)
+
+### Carga masiva
+
+![Carga masiva](evidencias/Carga%20masiva.png)
+
+### Creación del frontend
+
+![Creación del frontend](evidencias/creacion%20frontend.png)
+
+### Creación del backend
+
+![Creación del backend](evidencias/creacion%20backend.png)
