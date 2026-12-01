@@ -9,5 +9,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(MenuSeeder::class);
+        if (app()->environment(['local', 'testing'])) {
+            $this->call(UsuariosDemostracionSeeder::class);
+        }
     }
 }

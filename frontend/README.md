@@ -25,6 +25,8 @@ El menú se consulta en `GET /api/menu` después de iniciar sesión y muestra la
 opciones activas de los roles activos del usuario. En Laravel, ejecuta
 `php artisan db:seed --class=MenuSeeder` para registrar las opciones iniciales.
 El seeder no asigna roles a usuarios existentes ni elimina opciones existentes.
+Para las cuentas de demostración y el alcance de la gestión de administradores,
+consulta el [README principal](../README.md).
 El CRUD asigna el rol `Usuario` a las cuentas nuevas; las cuentas existentes sin
 rol deben recibirlo por separado. Desde Usuarios, el administrador puede buscar,
 crear, editar, desbloquear y eliminar cuentas comunes. La creación permite
