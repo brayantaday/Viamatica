@@ -54,25 +54,25 @@ class UsuarioService
                     return $usuario;
                 });
             } catch (UniqueConstraintViolationException $exception) {
-                if ($correoIntentado && Usuario::query()->where('correo', $correoIntentado)->exists()) {
+                if ($correoIntentado && Usuario::withTrashed()->where('correo', $correoIntentado)->exists()) {
                     continue;
                 }
 
-                if (Usuario::query()->where('usuario', $datos['usuario'])->exists()) {
+                if (Usuario::withTrashed()->where('usuario', $datos['usuario'])->exists()) {
                     throw ValidationException::withMessages([
                         'usuario' => 'El nombre de usuario ya está registrado.',
                     ]);
                 }
 
                 if (isset($datos['persona_id'])
-                    && Usuario::query()->where('persona_id', $datos['persona_id'])->exists()) {
+                    && Usuario::withTrashed()->where('persona_id', $datos['persona_id'])->exists()) {
                     throw ValidationException::withMessages([
                         'persona_id' => 'La persona ya tiene un usuario asociado.',
                     ]);
                 }
 
                 $identificacion = $datos['persona']['identificacion'] ?? null;
-                if ($identificacion && Persona::query()->where('identificacion', $identificacion)->exists()) {
+                if ($identificacion && Persona::withTrashed()->where('identificacion', $identificacion)->exists()) {
                     throw ValidationException::withMessages([
                         'persona.identificacion' => 'La identificación ya está registrada.',
                     ]);
@@ -103,7 +103,7 @@ class UsuarioService
         $correo = $base.'@mail.com';
         $sufijo = 1;
 
-        while (Usuario::query()->where('correo', $correo)->exists()) {
+        while (Usuario::withTrashed()->where('correo', $correo)->exists()) {
             $correo = $base.$sufijo.'@mail.com';
             $sufijo++;
         }

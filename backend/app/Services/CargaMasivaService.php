@@ -54,7 +54,7 @@ class CargaMasivaService
                 $this->agregarResultado($resultado, $numero, $duplicado, [
                     $duplicado === 'omitido'
                         ? 'La identificación y el usuario ya corresponden a una cuenta existente.'
-                        : 'La identificación o el usuario ya están registrados en otra cuenta.',
+                        : 'La identificación o el usuario ya están registrados, incluso en registros eliminados.',
                 ]);
 
                 continue;
@@ -94,11 +94,11 @@ class CargaMasivaService
 
     private function clasificarDuplicado(array $datos): ?string
     {
-        $persona = Persona::query()->where('identificacion', $datos['persona']['identificacion'])
-            ->with('usuario:id,usuario,persona_id')->first();
-        $usuario = Usuario::query()->where('usuario', $datos['usuario'])->first(['id', 'usuario', 'persona_id']);
+        $persona = Persona::withTrashed()->where('identificacion', $datos['persona']['identificacion'])->first();
+        $usuario = Usuario::withTrashed()->where('usuario', $datos['usuario'])->first();
 
-        if ($persona?->usuario && $usuario && $persona->usuario->id === $usuario->id) {
+        if ($persona && $usuario && ! $persona->trashed() && ! $usuario->trashed()
+            && $usuario->persona_id === $persona->id) {
             return 'omitido';
         }
 

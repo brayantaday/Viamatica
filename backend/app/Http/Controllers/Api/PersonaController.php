@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PersonaRequest;
+use App\Models\AuditoriaAccion;
 use App\Models\Persona;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,7 +20,8 @@ class PersonaController extends Controller
             'por_pagina' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $consulta = Persona::query()->with('usuario:id,usuario,correo,persona_id');
+        $consulta = Persona::query()->with(['usuario' => fn ($usuario) => $usuario->withTrashed()
+            ->select('id', 'usuario', 'correo', 'persona_id', 'deleted_at')]);
 
         if (! empty($filtros['buscar'])) {
             $termino = '%'.$filtros['buscar'].'%';
@@ -44,19 +46,21 @@ class PersonaController extends Controller
 
     public function show(Persona $persona): JsonResponse
     {
-        return response()->json($persona->load('usuario:id,usuario,correo,persona_id'));
+        return response()->json($persona->load(['usuario' => fn ($usuario) => $usuario->withTrashed()
+            ->select('id', 'usuario', 'correo', 'persona_id', 'deleted_at')]));
     }
 
     public function update(PersonaRequest $request, Persona $persona): JsonResponse
     {
         $persona->update($request->validated());
 
-        return response()->json($persona->fresh()->load('usuario:id,usuario,correo,persona_id'));
+        return response()->json($persona->fresh()->load(['usuario' => fn ($usuario) => $usuario->withTrashed()
+            ->select('id', 'usuario', 'correo', 'persona_id', 'deleted_at')]));
     }
 
-    public function destroy(Persona $persona): JsonResponse|Response
+    public function destroy(Request $request, Persona $persona): JsonResponse|Response
     {
-        $eliminada = DB::transaction(function () use ($persona): bool {
+        $eliminada = DB::transaction(function () use ($persona, $request): bool {
             $personaBloqueada = Persona::query()
                 ->lockForUpdate()
                 ->findOrFail($persona->id);
@@ -66,6 +70,14 @@ class PersonaController extends Controller
             }
 
             $personaBloqueada->delete();
+            AuditoriaAccion::query()->create([
+                'usuario_id' => $request->user()->id,
+                'accion' => 'eliminacion_persona',
+                'recurso' => 'persona',
+                'recurso_id' => (string) $personaBloqueada->id,
+                'ip' => $request->ip(),
+                'agente_usuario' => $request->userAgent(),
+            ]);
 
             return true;
         });

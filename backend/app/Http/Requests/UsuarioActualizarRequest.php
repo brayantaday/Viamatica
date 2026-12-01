@@ -43,7 +43,7 @@ class UsuarioActualizarRequest extends FormRequest
                 'sometimes',
                 'required',
                 'integer',
-                'exists:personas,id',
+                Rule::exists('personas', 'id')->whereNull('deleted_at'),
                 Rule::unique('usuarios', 'persona_id')->ignore($usuarioId),
                 'prohibits:persona',
             ],

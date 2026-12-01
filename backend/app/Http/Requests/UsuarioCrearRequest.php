@@ -36,7 +36,7 @@ class UsuarioCrearRequest extends FormRequest
                 'required_without:persona',
                 'nullable',
                 'integer',
-                'exists:personas,id',
+                Rule::exists('personas', 'id')->whereNull('deleted_at'),
                 Rule::unique('usuarios', 'persona_id'),
                 'prohibits:persona',
             ],

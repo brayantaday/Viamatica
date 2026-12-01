@@ -28,7 +28,12 @@ El seeder no asigna roles a usuarios existentes ni elimina opciones existentes.
 El CRUD asigna el rol `Usuario` a las cuentas nuevas; las cuentas existentes sin
 rol deben recibirlo por separado. Desde Usuarios, el administrador puede buscar,
 crear, editar, desbloquear y eliminar cuentas comunes. La creación permite
-registrar una persona o seleccionar una persona existente sin cuenta. En Mi perfil
+registrar una persona o seleccionar una persona existente sin cuenta. La
+eliminación de personas y usuarios es lógica: se conservan los registros y la
+auditoría, pero desaparecen de los listados habituales. Al eliminar un usuario
+se revocan sus sesiones y su recuperación pendiente; su nombre, correo y
+persona, así como la identificación de una persona eliminada, quedan reservados.
+No se ofrece restauración desde la interfaz. En Mi perfil
 cada usuario puede editar su nombre de usuario, nombres, apellidos y fecha de
 nacimiento; el correo y la identificación son de solo lectura. El backend usa
 `GET /api/perfil` y `PUT /api/perfil` para consultar y actualizar exclusivamente
@@ -50,7 +55,8 @@ número.
 Cada fila válida se crea en una transacción propia junto con su auditoría; las
 fallidas se informan por número de fila y no se guardan. Si identificación y
 usuario ya corresponden a la misma cuenta, se omite la fila sin actualizarla,
-incluso si los demás datos difieren; cualquier otro conflicto es un error. En
+incluso si los demás datos difieren; los datos de registros eliminados y cualquier
+otro conflicto se reportan como error. En
 caso de interrupción, algunas filas podrían haberse guardado: revisa y vuelve a
 subir el archivo para procesar las restantes. El servidor no guarda el archivo
 como documento permanente ni devuelve las contraseñas en los resultados. El

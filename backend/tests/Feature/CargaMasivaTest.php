@@ -67,6 +67,22 @@ test('conflictos de identificacion y usuario se reportan y no se actualizan cuen
     expect($usuario->fresh()->usuario)->toBe('Existe123');
 });
 
+test('la carga rechaza registros eliminados en vez de omitirlos o recrearlos', function () {
+    Sanctum::actingAs(administradorCarga());
+    $usuario = Usuario::factory()->create(['usuario' => 'Eliminado123']);
+    $identificacion = $usuario->persona->identificacion;
+    $this->deleteJson("/api/usuarios/{$usuario->id}")->assertNoContent();
+    $csv = "nombres,apellidos,identificacion,fecha_nacimiento,usuario,contrasena\n"
+        ."Ana,Perez Lopez,{$identificacion},,Eliminado123,Clave123!\n";
+    $this->postJson('/api/carga-masiva', ['archivo' => archivoCsv($csv)])
+        ->assertOk()->assertJsonPath('creados', 0)->assertJsonPath('omitidos', 0)
+        ->assertJsonPath('fallidos', 1)->assertJsonPath('filas.0.estado', 'fallido');
+    $this->deleteJson("/api/personas/{$usuario->persona_id}")->assertNoContent();
+    $this->postJson('/api/carga-masiva', ['archivo' => archivoCsv($csv)])
+        ->assertOk()->assertJsonPath('creados', 0)->assertJsonPath('fallidos', 1);
+    expect(Usuario::withTrashed()->where('usuario', 'Eliminado123')->count())->toBe(1);
+});
+
 test('rechaza encabezado incorrecto antes de crear cuentas', function () {
     Sanctum::actingAs(administradorCarga());
     $this->postJson('/api/carga-masiva', ['archivo' => archivoCsv("usuario,nombres\nTest1234,Juan\n")])

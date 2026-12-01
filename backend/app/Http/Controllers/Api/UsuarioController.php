@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UsuarioActualizarRequest;
 use App\Http\Requests\UsuarioCrearRequest;
 use App\Models\AuditoriaAccion;
+use App\Models\Persona;
+use App\Models\Sesion;
 use App\Models\Usuario;
 use App\Services\UsuarioService;
 use Illuminate\Http\JsonResponse;
@@ -16,9 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 class UsuarioController extends Controller
 {
-    public function __construct(private readonly UsuarioService $usuarios)
-    {
-    }
+    public function __construct(private readonly UsuarioService $usuarios) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -81,15 +81,17 @@ class UsuarioController extends Controller
 
     public function update(UsuarioActualizarRequest $request, Usuario $usuario): JsonResponse
     {
-        $this->impedirGestionDeAdministrador($usuario);
         $datos = $request->validated();
-        $estadoAnterior = $usuario->estado;
 
-        DB::transaction(function () use ($datos, $usuario, $request, $estadoAnterior): void {
+        $usuario = DB::transaction(function () use ($datos, $usuario, $request): Usuario {
+            $usuario = Usuario::query()->lockForUpdate()->findOrFail($usuario->id);
+            $this->impedirGestionDeAdministrador($usuario);
+            $estadoAnterior = $usuario->estado;
             if (isset($datos['persona'])) {
                 $usuario->persona()->update($datos['persona']);
             } elseif (isset($datos['persona_id'])) {
-                $personaOcupada = Usuario::query()
+                Persona::query()->lockForUpdate()->findOrFail($datos['persona_id']);
+                $personaOcupada = Usuario::withTrashed()
                     ->where('persona_id', $datos['persona_id'])
                     ->whereKeyNot($usuario->id)
                     ->exists();
@@ -128,18 +130,31 @@ class UsuarioController extends Controller
                     'agente_usuario' => $request->userAgent(),
                 ]);
             }
+
+            return $usuario;
         });
 
         return response()->json($usuario->fresh()->load(['persona', 'roles:id,nombre']));
     }
 
-    public function destroy(Usuario $usuario): JsonResponse|Response
+    public function destroy(Request $request, Usuario $usuario): JsonResponse|Response
     {
-        $this->impedirGestionDeAdministrador($usuario);
-
-        DB::transaction(function () use ($usuario): void {
+        DB::transaction(function () use ($usuario, $request): void {
+            $usuario = Usuario::query()->lockForUpdate()->findOrFail($usuario->id);
+            $this->impedirGestionDeAdministrador($usuario);
             $usuario->tokens()->delete();
+            Sesion::query()->where('usuario_id', $usuario->id)
+                ->whereNull('revocada_en')->update(['revocada_en' => now()]);
+            DB::table('password_reset_tokens')->where('email', $usuario->correo)->delete();
             $usuario->delete();
+            AuditoriaAccion::query()->create([
+                'usuario_id' => $request->user()->id,
+                'accion' => 'eliminacion_usuario',
+                'recurso' => 'usuario',
+                'recurso_id' => (string) $usuario->id,
+                'ip' => $request->ip(),
+                'agente_usuario' => $request->userAgent(),
+            ]);
         });
 
         return response()->noContent();

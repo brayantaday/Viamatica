@@ -82,7 +82,7 @@ export default function CargaMasiva() {
             <p><strong>{resultado.omitidos}</strong> omitidos</p>
             <p><strong>{resultado.fallidos}</strong> con errores</p>
           </div>
-          <p>Las cuentas existentes con la misma identificación y usuario se omiten; otros conflictos se reportan como errores.</p>
+          <p>Las cuentas existentes con la misma identificación y usuario se omiten; los datos de registros eliminados y otros conflictos se reportan como errores.</p>
           {resultado.filas.length === 0 ? <p>El archivo no contenía filas de datos.</p> : (
             <div className="tabla-contenedor"><table>
               <thead><tr><th>Fila</th><th>Resultado</th><th>Detalle</th></tr></thead>

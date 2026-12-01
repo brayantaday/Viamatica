@@ -77,7 +77,7 @@ function SelectorPersona({ seleccionar, seleccionada }) {
               {resultado.data.map((persona) => (
                 <li key={persona.id}>
                   <span>{persona.nombres} {persona.apellidos} · {persona.identificacion}</span>
-                  {persona.usuario ? <span className="ayuda-campo">Ya tiene cuenta</span> : (
+                  {persona.usuario ? <span className="ayuda-campo">{persona.usuario.deleted_at ? 'Cuenta eliminada; identificación reservada' : 'Ya tiene cuenta'}</span> : (
                     <button type="button" className="boton-texto" onClick={() => seleccionar(persona)}>
                       {seleccionada?.id === persona.id ? 'Seleccionada' : 'Seleccionar'}
                     </button>
@@ -291,7 +291,7 @@ export default function Usuarios() {
       {confirmacion && (
         <section className="tarjeta panel-usuarios" aria-labelledby="titulo-confirmacion">
           <h2 id="titulo-confirmacion">Eliminar usuario</h2>
-          <p>¿Eliminar la cuenta <strong>{confirmacion.usuario}</strong>? La persona asociada se conservará.</p>
+          <p>¿Eliminar la cuenta <strong>{confirmacion.usuario}</strong>? Se cerrarán sus sesiones; la cuenta y la persona se conservarán en el historial y sus datos quedarán reservados.</p>
           <div className="acciones-formulario">
             <button className="boton-secundario" type="button" disabled={!!accion} onClick={() => setConfirmacion(null)}>Cancelar</button>
             <button className="boton-peligro" type="button" disabled={!!accion} onClick={() => ejecutarAccion(confirmacion, 'eliminar')}>{accion ? 'Eliminando...' : 'Confirmar eliminación'}</button>
