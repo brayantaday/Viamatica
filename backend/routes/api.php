@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AutenticacionController;
+use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\PersonaController;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Middleware\RequiereRolAdministrador;
@@ -14,6 +15,7 @@ Route::middleware('throttle:10,1')->prefix('auth')->group(function (): void {
 });
 
 Route::middleware(['auth:sanctum', ValidarSesionActiva::class])->group(function (): void {
+    Route::get('/menu', [MenuController::class, 'index']);
     Route::get('/auth/usuario', [AutenticacionController::class, 'usuarioActual']);
     Route::post('/auth/logout', [AutenticacionController::class, 'cerrarSesion']);
     Route::get('/user', [AutenticacionController::class, 'usuarioActual']);

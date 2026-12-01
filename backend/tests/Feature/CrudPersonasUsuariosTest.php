@@ -3,10 +3,15 @@
 use App\Models\Persona;
 use App\Models\Rol;
 use App\Models\Usuario;
+use Database\Seeders\MenuSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->seed(MenuSeeder::class);
+});
 
 function administrador(): Usuario
 {
@@ -67,6 +72,7 @@ test('un administrador puede crear usuario con persona y correo generado sin exp
     ])->assertCreated()
         ->assertJsonPath('correo', 'jpiguavel@mail.com')
         ->assertJsonPath('persona.nombres', 'Juan Alberto')
+        ->assertJsonPath('roles.0.nombre', 'Usuario')
         ->assertJsonMissingPath('contrasena');
 
     expect($respuesta->json('persona_id'))->not->toBeNull();

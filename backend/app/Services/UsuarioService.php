@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Models\Persona;
+use App\Models\Rol;
 use App\Models\Usuario;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 
 class UsuarioService
 {
@@ -22,6 +24,14 @@ class UsuarioService
 
             try {
                 return DB::transaction(function () use ($datos, &$correoIntentado): Usuario {
+                    $rolUsuario = Rol::query()->where('nombre', 'Usuario')
+                        ->where('activo', true)
+                        ->first();
+
+                    if (! $rolUsuario) {
+                        throw new RuntimeException('El rol Usuario no existe o está inactivo. Ejecuta el seeder de menú y verifica su estado.');
+                    }
+
                     if (isset($datos['persona_id'])) {
                         $persona = Persona::query()
                             ->lockForUpdate()
@@ -32,13 +42,16 @@ class UsuarioService
 
                     $correoIntentado = $this->correoDisponible($persona);
 
-                    return Usuario::query()->create([
+                    $usuario = Usuario::query()->create([
                         'usuario' => $datos['usuario'],
                         'correo' => $correoIntentado,
                         'contrasena' => $datos['contrasena'],
                         'estado' => $datos['estado'] ?? 'activo',
                         'persona_id' => $persona->id,
                     ]);
+                    $usuario->roles()->attach($rolUsuario);
+
+                    return $usuario;
                 });
             } catch (UniqueConstraintViolationException $exception) {
                 if ($correoIntentado && Usuario::query()->where('correo', $correoIntentado)->exists()) {

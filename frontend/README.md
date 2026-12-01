@@ -1,16 +1,34 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interfaz React para la prueba técnica. Para iniciar el entorno local:
 
-Currently, two official plugins are available:
+1. Inicia el backend Laravel en `http://127.0.0.1:8000`.
+2. Ejecuta `npm install` si aún no has instalado las dependencias.
+3. Ejecuta `npm run dev` y abre la URL indicada por Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Ejecuta `npm test` para las pruebas de la capa de API y `npm run build` para
+verificar la compilación.
 
-## React Compiler
+Vite redirige las solicitudes `/api` al backend en el puerto 8000. Si Laravel
+usa otra dirección, modifica el proxy en `vite.config.js` y reinicia Vite.
+La configuración del proxy solo aplica al servidor de desarrollo; en un
+despliegue, el servidor web debe dirigir `/api` a Laravel.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El inicio de sesión usa tokens Bearer de Sanctum. El token y su vencimiento se
+guardan en `sessionStorage`: sobreviven a la recarga de la pestaña, no al cierre
+de esta. Al recargar se valida la sesión con el backend. Si el servidor no
+está disponible, se ofrece reintentar sin borrar el token. En caso de expiración
+o revocación se solicita iniciar sesión otra vez. El cierre de sesión revoca
+el token en Laravel antes de quitarlo del navegador.
 
-## Expanding the Oxlint configuration
+El menú se consulta en `GET /api/menu` después de iniciar sesión y muestra las
+opciones activas de los roles activos del usuario. En Laravel, ejecuta
+`php artisan db:seed --class=MenuSeeder` para registrar las opciones iniciales.
+El seeder no asigna roles a usuarios existentes ni elimina opciones existentes.
+El CRUD asigna el rol `Usuario` a las cuentas nuevas; las cuentas existentes sin
+rol deben recibirlo por separado. Las páginas
+Mi perfil, Dashboard, Usuarios y Carga masiva están pendientes de implementar.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Los tokens en almacenamiento web son accesibles desde JavaScript y, por tanto,
+vulnerables ante XSS. Para producción, evaluar una sesión con cookie `HttpOnly`,
+protección CSRF y una política de seguridad de contenido.
