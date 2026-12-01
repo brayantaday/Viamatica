@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UsuarioActualizarRequest;
 use App\Http\Requests\UsuarioCrearRequest;
+use App\Models\AuditoriaAccion;
 use App\Models\Usuario;
 use App\Services\UsuarioService;
 use Illuminate\Http\JsonResponse;
@@ -82,8 +83,9 @@ class UsuarioController extends Controller
     {
         $this->impedirGestionDeAdministrador($usuario);
         $datos = $request->validated();
+        $estadoAnterior = $usuario->estado;
 
-        DB::transaction(function () use ($datos, $usuario): void {
+        DB::transaction(function () use ($datos, $usuario, $request, $estadoAnterior): void {
             if (isset($datos['persona'])) {
                 $usuario->persona()->update($datos['persona']);
             } elseif (isset($datos['persona_id'])) {
@@ -102,7 +104,30 @@ class UsuarioController extends Controller
             }
 
             unset($datos['persona'], $datos['persona_id']);
+
+            if (($datos['estado'] ?? null) === 'activo' && $usuario->estado === 'bloqueado') {
+                $usuario->intentos_fallidos = 0;
+                $usuario->bloqueado_hasta = null;
+            }
+
             $usuario->fill($datos)->save();
+
+            if ($estadoAnterior !== $usuario->estado) {
+                AuditoriaAccion::query()->create([
+                    'usuario_id' => $request->user()->id,
+                    'accion' => 'cambio_estado_usuario',
+                    'recurso' => 'usuario',
+                    'recurso_id' => (string) $usuario->id,
+                    'cambios' => [
+                        'estado' => [
+                            'anterior' => $estadoAnterior,
+                            'nuevo' => $usuario->estado,
+                        ],
+                    ],
+                    'ip' => $request->ip(),
+                    'agente_usuario' => $request->userAgent(),
+                ]);
+            }
         });
 
         return response()->json($usuario->fresh()->load(['persona', 'roles:id,nombre']));

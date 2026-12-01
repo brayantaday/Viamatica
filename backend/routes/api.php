@@ -1,16 +1,25 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AutenticacionController;
 use App\Http\Controllers\Api\PersonaController;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Middleware\RequiereRolAdministrador;
+use App\Http\Middleware\ValidarSesionActiva;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::middleware('throttle:10,1')->prefix('auth')->group(function (): void {
+    Route::post('/login', [AutenticacionController::class, 'iniciarSesion']);
+    Route::post('/recuperar-contrasena', [AutenticacionController::class, 'solicitarRecuperacion']);
+    Route::post('/restablecer-contrasena', [AutenticacionController::class, 'restablecerContrasena']);
+});
 
-Route::middleware(['auth:sanctum', RequiereRolAdministrador::class])->group(function (): void {
-    Route::apiResource('personas', PersonaController::class);
-    Route::apiResource('usuarios', UsuarioController::class);
+Route::middleware(['auth:sanctum', ValidarSesionActiva::class])->group(function (): void {
+    Route::get('/auth/usuario', [AutenticacionController::class, 'usuarioActual']);
+    Route::post('/auth/logout', [AutenticacionController::class, 'cerrarSesion']);
+    Route::get('/user', [AutenticacionController::class, 'usuarioActual']);
+
+    Route::middleware(RequiereRolAdministrador::class)->group(function (): void {
+        Route::apiResource('personas', PersonaController::class);
+        Route::apiResource('usuarios', UsuarioController::class);
+    });
 });

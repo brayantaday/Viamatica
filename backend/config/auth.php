@@ -20,6 +20,8 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'session_expiration_minutes' => (int) env('AUTH_SESSION_EXPIRATION_MINUTES', 480),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards
